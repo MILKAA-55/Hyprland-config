@@ -1,0 +1,42 @@
+* {
+  bg:     #1e1e2e;
+  fg:     #cdd6f4;
+  accent: #89b4fa;
+  sel:    #414868;
+  font:   "JetBrainsMono Nerd Font 26";
+  background-color: transparent;
+}
+
+configuration { show-icons: false; }
+
+window {
+  width: 560px;
+  background-color: @bg;
+  border: 2px;
+  border-color: @accent;
+  border-radius: 30px;
+  padding: 40px;
+}
+
+mainbox  { children: [listview]; background-color: transparent; }
+inputbar { enabled: false; }
+
+listview {
+  columns: 2;
+  lines: 3;
+  spacing: 20px;
+  fixed-columns: true;
+  background-color: transparent;
+}
+
+element {
+  padding: 22px;
+  border-radius: 14px;
+  background-color: transparent;
+  text-color: @fg;
+}
+element selected { background-color: @sel; }
+element-text {
+  horizontal-align: 0.5;
+  text-color: inherit;
+}
