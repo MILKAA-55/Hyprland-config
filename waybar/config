@@ -2,8 +2,8 @@
   {
     "layer": "top",
     "position": "top",
-    "height": 24,
-    "spacing": 5,
+    "height": 30,
+    "spacing": 15,
     "modules-left": [
       "custom/launcher",
       "hyprland/window",
@@ -127,8 +127,10 @@
       "spacing": 10
     },
     "clock": {
+      "timezone": "Europe/Paris",
       "format": "{:%A %B %d %H:%M %p}",
-      "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+      "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+      "locale": "fr_FR.UTF-8"
     },
     "cpu": {
       "format": "  {usage}%"
@@ -213,7 +215,7 @@
     "layer": "top",
     "position": "bottom",
     "height": 65,
-    "width": 2,
+    "width": 3,
     "modules-left": [
       "custom/os_button"
     ],
