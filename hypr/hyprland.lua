@@ -27,6 +27,11 @@ hl.config({
 })
 
 hl.config({
+    misc = {
+        force_default_wallpaper = 0,
+        disable_hyprland_logo = true,
+        disable_splash_rendering = true,
+    },
     decoration = {
         rounding = 5,
         active_opacity = 1.0,
@@ -110,8 +115,39 @@ hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })  -- SUPER
 -- Autostart
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
-    hl.exec_cmd("swaybg -i/home/milkaa/Téléchargements/wallpaper.jpeg")
+    -- hl.exec_cmd("swaybg -i/home/milkaa/Téléchargements/wallpaper2.jpeg")
+    hl.exec_cmd("hyprpaper")
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
     hl.exec_cmd("exec-once = dunst")
 --  hl.bind("XF86AudioMute", hl.dsp.exec_cmd("~/.config/hypr/scripts/mute.sh"), { locked = true })
 end)
+
+local wp_dir = "/home/milkaa/Téléchargements/Wallpaper"
+local wp_mon = "eDP-1"
+local wp_index = 0
+
+local function cycle_wallpaper(step)
+    
+    local files = {}
+    local p = io.popen('find "' .. wp_dir .. '" -maxdepth 1 -type f | sort')
+    if not p then return end
+    for file in p:lines() do
+        local ext = (file:match("%.([^./]+)$") or ""):lower()
+        if ext == "png" or ext == "jpg" or ext == "jpeg"
+            or ext == "webp" or ext == "jxl" then
+            table.insert(files, file)
+        end
+    end
+    p:close()
+
+    if #files == 0 then return end
+
+    
+    wp_index = (wp_index - 1 + step) % #files + 1
+    hl.exec_cmd(string.format(
+        'hyprctl hyprpaper wallpaper "%s, %s, cover"',
+        wp_mon, files[wp_index]))
+end
+
+hl.bind("SUPER + right", function() cycle_wallpaper(1) end)
+hl.bind("SUPER + left",  function() cycle_wallpaper(-1) end)
