@@ -5,5 +5,5 @@ case "$choice" in
   "󰖩") foot -e nmtui ;;
   "󰂯") blueman-manager ;;
   "󰜉") systemctl reboot ;;
-  "󰐥") systemctl poweroff ;;
+  "󰐥") ~/.config/hypr/shutdown.sh ;;
 esac
