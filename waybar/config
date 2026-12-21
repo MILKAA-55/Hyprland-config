@@ -143,9 +143,9 @@
       "format-critical": "{icon} {temperatureC}°C",
       "format": "{icon} {temperatureC}°C",
       "format-icons": [
-        "",
-        "",
-        ""
+      "\uf2cb",
+      "\uf2c9",
+      "\uf2c7"
       ]
     },
     "backlight": {
