@@ -16,3 +16,4 @@ My Hyprland Setup (with Arch)!
 
 - Notifications: Dunst 
 
+- Wallpaper: Hyprpaper.conf 

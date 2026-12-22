@@ -2,7 +2,7 @@
   font-size: 13px;
   font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
   min-height: 0;
-  border-radius: 1rem;
+  border-radius: 5px;
   padding: 0.1rem;
 }
 
@@ -56,7 +56,7 @@ tooltip label {
 #mode,
 #idle_inhibitor,
 #scratchpad,
-#mpd {
+#mpris {
   margin: 2px;
   padding-left: 4px;
   padding-right: 4px;
@@ -138,11 +138,17 @@ label:focus {
   background-color: #eb4d4b;
 }
 
+
+
+#mpris {
+  background-color: #3a87c2;
+  border-bottom: 3px solid white;
+  border-radius: 5px;
+}
+
 #custom-os_button {
-  font-size: 32px;
-  transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+  font-size: 40px;
+  color: #1793d1;
+  padding: 0 10px;
 }
-#custom-os_button:hover {
-  background: white;
-  color: black;
-}
+

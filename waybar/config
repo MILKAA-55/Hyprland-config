@@ -4,209 +4,78 @@
     "position": "top",
     "height": 30,
     "spacing": 15,
-    "modules-left": [
-      "custom/launcher",
-      "hyprland/window",
-      "custom/texttwo",
-      "custom/textthree",
-      "custom/textfour",
-      "custom/textfive"
-    ],
-    "modules-center": [
-      "sway/window"
-    ],
-    "modules-right": [
-      "mpd",
-      "idle_inhibitor",
-      "temperature",
-      "cpu",
-      "memory",
-      "network",
-      "pulseaudio",
-      "backlight",
-      "keyboard-state",
-      "battery",
-      "battery#bat2",
-      "tray",
-      "clock"
-    ],
-    "hyprland/window": {
-      "format": "{class}",
-      "max-length": 20,
-      "rewrite": {
-        "^(?!.*\\S).*": "Finder"
-      }
-    },
-    "custom/launcher": {
-      "format": "🔍",
-      "on-click": "wofi --show drun",
-      "tooltip": false
-    },
-    "custom/texttwo": {
-      "exec": "echo 'File'",
-      "interval": 60,
-      "return-type": "plain",
-      "on-click": "nautilus"
-    },
-    "custom/textthree": {
-      "exec": "echo 'Edit'",
-      "interval": 60,
-      "return-type": "plain",
-      "on-click": "gimp"
-    },
-    "custom/textfour": {
-      "exec": "echo 'View'",
-      "interval": 60,
-      "return-type": "plain"
-    },
-    "custom/textfive": {
-      "exec": "echo 'Help'",
-      "interval": 60,
-      "return-type": "plain",
-      "on-click": "gio open https://github.com/kamlendras/waybar/issues/new"
-    },
+    "modules-left": ["custom/launcher", "hyprland/window", "custom/texttwo", "custom/textthree", "custom/textfour", "custom/textfive"],
+    "modules-center": [],
+    "modules-right": ["mpris", "idle_inhibitor", "temperature", "cpu", "memory", "network", "pulseaudio", "backlight", "keyboard-state", "battery", "battery#bat2", "tray", "clock"],
+    "hyprland/window": { "format": "{class}", "max-length": 20, "rewrite": { "^(?!.*\\S).*": "Finder" } },
+    "custom/launcher": { "format": "", "on-click": "wofi --show drun", "tooltip": false },
+    "custom/texttwo": { "exec": "echo 'File'", "interval": 60, "on-click": "nautilus" },
+    "custom/textthree": { "exec": "echo 'Edit'", "interval": 60, "on-click": "gimp" },
+    "custom/textfour": { "exec": "echo 'View'", "interval": 60 },
+    "custom/textfive": { "exec": "echo 'Help'", "interval": 60, "on-click": "gio open https://github.com/kamlendras/waybar/issues/new" },
     "keyboard-state": {
       "numlock": true,
       "capslock": true,
       "format": "{name} {icon}",
-      "format-icons": {
-        "locked": "",
-        "unlocked": ""
-      }
+      "format-icons": { "locked": "\uf023", "unlocked": "\uf09c" }
     },
-    "sway/mode": {
-      "format": "<span style=\"italic\">{}</span>"
-    },
-    "sway/scratchpad": {
-      "format": "{icon} {count}",
-      "show-empty": false,
-      "format-icons": [
-        "",
-        ""
-      ],
-      "tooltip": true,
-      "tooltip-format": "{app}: {title}"
-    },
-    "mpd": {
-      "format": "  {title} - {artist} {stateIcon} [{elapsedTime:%M:%S}/{totalTime:%M:%S}] {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}[{songPosition}/{queueLength}] [{volume}%]",
-      "format-disconnected": " Disconnected",
-      "format-stopped": " {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped",
-      "unknown-tag": "N/A",
-      "interval": 2,
-      "consume-icons": {
-        "on": " "
-      },
-      "random-icons": {
-        "on": " "
-      },
-      "repeat-icons": {
-        "on": " "
-      },
-      "single-icons": {
-        "on": "1 "
-      },
-      "state-icons": {
-        "paused": "",
-        "playing": ""
-      },
-      "tooltip-format": "MPD (connected)",
-      "tooltip-format-disconnected": "MPD (disconnected)",
-      "on-click": "mpc toggle",
-      "on-click-right": "foot -a ncmpcpp ncmpcpp",
-      "on-scroll-up": "mpc volume +2",
-      "on-scroll-down": "mpc volume -2"
+    "mpris": {
+      "format": "{status_icon} {dynamic}",
+      "format-paused": "{status_icon} <i>{dynamic}</i>",
+      "format-stopped": "",
+      "status-icons": { "playing": "▶", "paused": "⏸" },
+      "dynamic-order": ["title", "artist"],
+      "dynamic-len": 30,
+      "tooltip-format": "{player} : {title} - {artist}"
     },
     "idle_inhibitor": {
       "format": "{icon}",
-      "format-icons": {
-        "activated": "",
-        "deactivated": ""
-      }
+      "format-icons": { "activated": "\uf06e", "deactivated": "\uf070" }
     },
-    "tray": {
-      "spacing": 10
-    },
+    "tray": { "spacing": 10 },
     "clock": {
       "timezone": "Europe/Paris",
       "format": "{:%A %B %d %H:%M %p}",
       "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
       "locale": "fr_FR.UTF-8"
     },
-    "cpu": {
-      "format": "  {usage}%"
-    },
-    "memory": {
-      "format": " {}%"
-    },
+    "cpu": { "format": "\uf2db  {usage}%" },
+    "memory": { "format": "\uf0c9 {}%" },
     "temperature": {
       "thermal-zone": 2,
       "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
       "critical-threshold": 80,
       "format-critical": "{icon} {temperatureC}°C",
       "format": "{icon} {temperatureC}°C",
-      "format-icons": [
-      "\uf2cb",
-      "\uf2c9",
-      "\uf2c7"
-      ]
+      "format-icons": ["\uf2cb", "\uf2c9", "\uf2c7"]
     },
-    "backlight": {
-      "format": "{icon} {percent}%",
-      "format-icons": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ]
-    },
+    "backlight": { "format": "{icon} {percent}%", "format-icons": ["○", "◔", "◑", "◕", "●"] },
     "battery": {
-      "states": {
-        "warning": 30,
-        "critical": 15
-      },
-      "format": "{icon} {capacity}%",
-      "format-charging": " {capacity}%",
-      "format-plugged": " {capacity}%",
+      "states": { "warning": 20, "critical": 15 },
+      "format": "{capacity}% {icon} ",
+      "format-charging": "\uf0e7 {capacity}%",
+      "format-plugged": "\uf1e6 {capacity}%",
       "format-alt": "{icon} {time}",
-      "format-icons": [
-        "",
-        "",
-        "",
-        "",
-        ""
-      ]
+      "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
     },
-    "battery#bat2": {
-      "bat": "BAT2"
-    },
+    "battery#bat2": { "bat": "BAT2" },
     "network": {
-      "format-wifi": "{essid} ({signalStrength}%) ",
-      "format-ethernet": " {ifname}",
-      "tooltip-format": " {ifname} via {gwaddr}",
-      "format-linked": " {ifname} (No IP)",
+      "format-wifi": "{essid} ({signalStrength}%) \uf1eb",
+      "format-ethernet": "\uf0e8 {ifname}",
+      "tooltip-format": "{ifname} via {gwaddr}",
+      "format-linked": "{ifname} (No IP)",
       "format-disconnected": "Disconnected ⚠ {ifname}",
-      "format-alt": " {ifname}: {ipaddr}/{cidr}"
+      "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
     "pulseaudio": {
       "scroll-step": 5,
       "format": "{icon}  {volume}% {format_source}",
-      "format-bluetooth": " {icon} {volume}% {format_source}",
-      "format-bluetooth-muted": "  {icon} {format_source}",
-      "format-muted": "  {format_source}",
-      "format-source": " {volume}%",
-      "format-source-muted": "",
-      "format-icons": {
-        "default": [
-          "",
-          "",
-          ""
-        ]
-      },
+      "format-bluetooth": "\uf294 {icon} {volume}% {format_source}",
+      "format-bluetooth-muted": "\uf294 \uf6a9✕ {icon} {format_source}",
+      "format-muted": " \uf026✕ {format_source}",
+      "format-source": "\uf130 {volume}%",
+      "format-source-muted": "\uf131",
+      "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
       "on-click": "pavucontrol",
       "on-click-right": "foot -a pw-top pw-top"
     }
@@ -216,26 +85,14 @@
     "position": "bottom",
     "height": 65,
     "width": 3,
-    "modules-left": [
-      "custom/os_button"
-    ],
-    "modules-center": [
-      "sway/mode",
-      "wlr/taskbar"
-    ],
+    "modules-left": ["custom/os_button"],
+    "modules-center": ["wlr/taskbar"],
     "margin": "4",
-    "spacing": "5",
-    "sway/window": {
-      "max-length": 50
-    },
-    "custom/os_button": {
-      "format": "🔍",
-      "on-click": "wofi --show drun",
-      "tooltip": false
-    },
+    "spacing": 5,
+    "custom/os_button": { "format": "\uf303", "tooltip": false },
     "wlr/taskbar": {
       "format": "{icon}",
-      "icon-size": 36,
+      "icon-size": 40,
       "spacing": 3,
       "on-click-middle": "close",
       "tooltip-format": "{title}",
