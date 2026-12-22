@@ -16,4 +16,9 @@ My Hyprland Setup (with Arch)!
 
 - Notifications: Dunst 
 
-- Wallpaper: Hyprpaper.conf 
+- Wallpaper: Hyprpaper
+
+- Bluetooth Manager CLI: Bleu 
+
+# What bleu?
+

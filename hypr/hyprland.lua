@@ -35,10 +35,10 @@ hl.config({
     decoration = {
         rounding = 5,
         active_opacity = 1.0,
-        inactive_opacity = 0.8,
+        inactive_opacity = 0.94,
         blur = {
             enabled = true,
-            size = 8,
+            size = 3,
             passes = 1,
             new_optimizations = true,
             xray = false,
@@ -110,6 +110,9 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pamixer -t"), { locked = true })
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })  -- SUPER + click Left: move
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })  -- SUPER + click Right: resize
 
+hl.bind("SUPER + SHIFT + G", hl.dsp.window.fullscreen_state({ internal = 0, client = 2, action = "set" }))
+
+hl.bind("SUPER + G", hl.dsp.window.fullscreen_state({ internal = 0, client = 0, action = "set" }))
 
 
 -- Autostart
