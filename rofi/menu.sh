@@ -3,7 +3,7 @@ choice=$(printf "󰖩\n󰂯\n󰜉\n󰐥" | rofi -dmenu -theme ~/.config/rofi/men
 
 case "$choice" in
   "󰖩") foot -e nmtui ;;
-  "󰂯") blueman-manager ;;
+  "󰂯") ~/.config/hypr/scripts/waybar-reload.sh ;;
   "󰜉") systemctl reboot ;;
   "󰐥") ~/.config/hypr/shutdown.sh ;;
 esac

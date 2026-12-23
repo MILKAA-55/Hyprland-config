@@ -156,3 +156,4 @@ hl.bind("SUPER + right", function() cycle_wallpaper(1) end)
 hl.bind("SUPER + left",  function() cycle_wallpaper(-1) end)
 
 hl.bind("SUPER + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/bleu/bleu.sh"))
+hl.bind("Super + W", hl.dsp.exec_cmd("~/scripts/waybar-reload.sh"))
