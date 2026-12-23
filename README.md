@@ -18,7 +18,7 @@ My Hyprland Setup (with Arch)!
 
 - Wallpaper: Hyprpaper
 
-- Bluetooth Manager CLI: Bleu 
+- Bluetooth Manager Wofi: Bleu | Requier Dunst! 
 
-# What bleu?
+
 
